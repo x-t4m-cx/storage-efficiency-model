@@ -1,0 +1,91 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Сборка и проверки
+    runs-on: ubuntu-latest
+    steps:
+      - name: Проверка репозитория
+        uses: actions/checkout@v4
+
+      - name: Установка Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Установка pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Кэш зависимостей
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.pnpm-store
+            node_modules
+          key: ${{ runner.os }}-pnpm-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: ${{ runner.os }}-pnpm-
+
+      - name: Установка зависимостей
+        run: pnpm install --frozen-lockfile || pnpm install
+
+      - name: Подготовка локального Pyodide, NumPy и SciPy
+        run: pnpm prepare:pyodide
+
+      - name: Проверка типов TypeScript
+        run: pnpm typecheck
+
+      - name: Автоматизированные тесты
+        run: pnpm test
+
+      - name: Production-сборка
+        run: pnpm build
+        env:
+          # Имя репозитория автоматически попадает в base (см. vite.config.ts)
+          GITHUB_REPOSITORY: ${{ github.repository }}
+
+      - name: Проверка комплектности публикации
+        run: |
+          set -e
+          for f in dist/index.html dist/pyodide/pyodide.mjs dist/pyodide/pyodide.asm.wasm dist/pyodide/python_stdlib.zip; do
+            if [ ! -f "$f" ]; then echo "ОТСУТСТВУЕТ: $f"; exit 1; fi
+          done
+          if ! ls dist/pyodide/numpy-*.whl >/dev/null 2>&1; then echo "ОТСУТСТВУЕТ: numpy wheel"; exit 1; fi
+          if ! ls dist/pyodide/scipy-*.whl >/dev/null 2>&1; then echo "ОТСУТСТВУЕТ: scipy wheel"; exit 1; fi
+          echo "Комплект публикации в порядке"
+          du -sh dist
+
+      - name: Настройка GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Загрузка артефакта
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    name: Публикация
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Публикация на GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

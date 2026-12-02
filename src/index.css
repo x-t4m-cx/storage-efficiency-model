@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-surface-muted text-ink antialiased;
+    font-feature-settings: 'tnum' on, 'lnum' on;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply text-ink;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent/60 ring-offset-2 ring-offset-surface;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-card border border-surface-border bg-surface shadow-card;
+  }
+
+  .card-header {
+    @apply flex flex-wrap items-start justify-between gap-3 border-b border-surface-border px-5 py-4;
+  }
+
+  .card-title {
+    @apply text-base font-semibold tracking-tight text-ink;
+  }
+
+  .card-subtitle {
+    @apply mt-0.5 text-sm text-ink-muted;
+  }
+
+  .card-body {
+    @apply px-5 py-4;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-white hover:bg-accent-hover;
+  }
+
+  .btn-secondary {
+    @apply btn border border-surface-border bg-surface text-ink hover:bg-surface-muted;
+  }
+
+  .btn-ghost {
+    @apply btn text-ink-muted hover:bg-surface-subtle hover:text-ink;
+  }
+
+  .btn-danger {
+    @apply btn border border-danger/30 bg-danger/5 text-danger hover:bg-danger/10;
+  }
+
+  .field-label {
+    @apply block text-xs font-medium uppercase tracking-wide text-ink-faint;
+  }
+
+  .field-input {
+    @apply w-full rounded-lg border border-surface-border bg-surface px-2.5 py-1.5 text-sm text-ink tabular-nums transition-colors focus:border-accent focus:ring-1 focus:ring-accent/40;
+  }
+
+  .field-input-invalid {
+    @apply border-danger focus:border-danger focus:ring-danger/30;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium;
+  }
+
+  .table-base {
+    @apply w-full border-collapse text-sm;
+  }
+
+  .table-base th {
+    @apply sticky top-0 z-10 border-b border-surface-border bg-surface-subtle px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-ink-muted;
+  }
+
+  .table-base td {
+    @apply border-b border-surface-border/70 px-3 py-1.5 tabular-nums;
+  }
+
+  .table-base tbody tr:hover {
+    @apply bg-accent-soft/40;
+  }
+
+  .section-divider {
+    @apply border-t border-surface-border;
+  }
+}
+
+/* Тонкие скроллбары для широких таблиц */
+@layer utilities {
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #c3cfdd transparent;
+  }
+}

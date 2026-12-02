@@ -1,0 +1,22 @@
+node_modules/
+dist/
+dist-ssr/
+coverage/
+*.local
+
+# Локально выгруженный Pyodide (≈70 МБ). Скачивается командой `pnpm prepare:pyodide`.
+# В репозиторий для публикации на GitHub Pages он попадает как артефакт сборки,
+# но не хранится в истории git (см. docs/deployment.md).
+public/pyodide/
+
+# Служебные файлы анализа документа-источника
+analysis/
+*.zip
+
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log
+pyodide-download/
