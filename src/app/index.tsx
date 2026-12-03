@@ -1,5 +1,5 @@
 import { HashRouter } from 'react-router-dom';
-import { AppShell } from './App';
+import { AppRoutes } from './routes';
 
 /**
  * Корневой компонент приложения.
@@ -12,9 +12,7 @@ import { AppShell } from './App';
 export function App(): JSX.Element {
   return (
     <HashRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-      <AppShell />
+      <AppRoutes />
     </HashRouter>
   );
 }
-
-export { AppRoutes } from './routes';

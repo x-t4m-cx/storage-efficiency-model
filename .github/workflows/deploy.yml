@@ -50,8 +50,13 @@ jobs:
       - name: Проверка типов TypeScript
         run: pnpm typecheck
 
-      - name: Автоматизированные тесты
+      - name: Автоматизированные тесты (frontend)
         run: pnpm test
+
+      - name: Тесты математической модели (Python)
+        run: |
+          python3 -m pip install --quiet --disable-pip-version-check numpy==2.0.2 scipy==1.14.1
+          python3 -m unittest discover -s python/tests -t python -v
 
       - name: Production-сборка
         run: pnpm build

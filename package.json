@@ -6,13 +6,17 @@
   "description": "Клиентское веб-приложение для моделирования характеристик эффективности программного обеспечения хранилищ данных методом системной динамики (React + Pyodide)",
   "scripts": {
     "dev": "vite",
+    "predev": "node scripts/vendor-plotly.mjs",
     "build": "tsc --noEmit && vite build",
+    "prebuild": "node scripts/vendor-plotly.mjs",
     "preview": "vite preview --port 4173",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:ui": "vitest --ui",
+    "vendor:plotly": "node scripts/vendor-plotly.mjs",
     "prepare:pyodide": "node scripts/vendor-pyodide.mjs",
+    "verify:app": "node scripts/verify-app.mjs",
     "py:test": "python -m pytest python/tests -q"
   },
   "dependencies": {

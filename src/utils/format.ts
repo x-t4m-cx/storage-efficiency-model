@@ -42,10 +42,12 @@ function clampFractionDigits(digits: number): number {
  */
 export function formatNumber(value: number, digits: number = DEFAULT_FRACTION_DIGITS): string {
   if (!isFiniteNumber(value)) return String(value);
+  // Устраняем «−0»: отрицательный ноль не должен выглядеть как отрицательное значение.
+  const normalized = Object.is(value, -0) ? 0 : value;
   return new Intl.NumberFormat(RU_LOCALE, {
     minimumFractionDigits: 0,
     maximumFractionDigits: clampFractionDigits(digits),
-  }).format(value);
+  }).format(normalized);
 }
 
 /** Форматирует целое число (без дробной части) по правилам ru-RU. */

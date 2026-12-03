@@ -49,12 +49,6 @@ const META_SCHEMA_VERSION = 'schemaVersion';
 const META_CREATED_AT = 'createdAt';
 const META_LAST_IMPORT_AT = 'lastImportAt';
 
-/** Запись служебного хранилища `meta`. */
-interface MetaRecord {
-  readonly key: string;
-  readonly value: string;
-}
-
 /** Открытое соединение (разделяется всеми методами сервиса). */
 let databasePromise: Promise<IDBDatabase> | null = null;
 

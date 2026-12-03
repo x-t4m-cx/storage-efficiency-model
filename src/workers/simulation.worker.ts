@@ -53,7 +53,7 @@ type PyodideLoader = (options: {
 
 /** Вызываемый Python-объект (в нашем случае — функция, возвращающая JSON-строку). */
 interface PythonCallable {
-  (argument: string): unknown;
+  (argument?: string): unknown;
   destroy?: () => void;
 }
 
@@ -526,7 +526,7 @@ async function handleDescribe(): Promise<void> {
     await ensureInitialized();
     const describe = describeFunction;
     if (!describe) throw new Error('Функция describe_model() недоступна: ядро не инициализировано.');
-    send({ type: 'model', info: parseModelInfo(describe('')) });
+    send({ type: 'model', info: parseModelInfo(describe()) });
   } catch (error) {
     const human = describeError(error);
     publishError(null, human.message, human.details);

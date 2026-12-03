@@ -4,6 +4,15 @@ dist-ssr/
 coverage/
 *.local
 
+# Локальное Python-окружение для тестов модели
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+py_deps/
+tmp/
+
 # Локально выгруженный Pyodide (≈70 МБ). Скачивается командой `pnpm prepare:pyodide`.
 # В репозиторий для публикации на GitHub Pages он попадает как артефакт сборки,
 # но не хранится в истории git (см. docs/deployment.md).

@@ -1,5 +1,5 @@
-import { NavLink, Outlet, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
 import { useAppStore } from '@/store/appStore';
 
 const NAV_ITEMS = [
@@ -17,11 +17,30 @@ export function AppShell(): JSX.Element {
   const bootstrapped = useAppStore((state) => state.bootstrapped);
   const computeStatus = useAppStore((state) => state.computeStatus);
   const bootstrapError = useAppStore((state) => state.bootstrapError);
+  const setSettings = useAppStore((state) => state.setSettings);
+  const lastRoute = useAppStore((state) => state.settings.lastRoute);
   const location = useLocation();
+  const navigate = useNavigate();
+  const restoredRoute = useRef(false);
 
   useEffect(() => {
     if (!bootstrapped) void bootstrap();
   }, [bootstrap, bootstrapped]);
+
+  // Восстановление последнего открытого раздела (LocalStorage) — один раз после загрузки.
+  useEffect(() => {
+    if (!bootstrapped || restoredRoute.current) return;
+    restoredRoute.current = true;
+    if (lastRoute && lastRoute !== '/' && location.pathname === '/') {
+      navigate(lastRoute, { replace: true });
+    }
+  }, [bootstrapped, lastRoute, location.pathname, navigate]);
+
+  // Сохранение текущего раздела, чтобы он открывался при следующем запуске.
+  useEffect(() => {
+    if (!bootstrapped) return;
+    if (location.pathname !== lastRoute) setSettings({ lastRoute: location.pathname });
+  }, [location.pathname, lastRoute, setSettings, bootstrapped]);
 
   return (
     <div className="min-h-screen bg-surface-muted">

@@ -12,6 +12,7 @@ import type {
   SolverSettings,
 } from '../types/parameters';
 import { DISTURBANCE_IDS, VARIABLE_IDS } from '../types/model';
+export { VARIABLE_GROUP_TITLES } from '../types/model';
 
 /**
  * Презентационные метаданные модели: названия характеристик и возмущений.
